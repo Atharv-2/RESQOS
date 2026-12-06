@@ -1,0 +1,1527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESQOS — Emergency Resources</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080c10;
+    --surface: #0e141b;
+    --surface-2: #121b24;
+    --surface-3: #17232d;
+    --border: #202e39;
+    --border-soft: rgba(130,160,180,.12);
+    --text: #e8f0f5;
+    --muted: #8295a4;
+    --dim: #526473;
+    --teal: #22d3b0;
+    --teal-soft: rgba(34,211,176,.12);
+    --blue: #54b9e8;
+    --amber: #f4b740;
+    --green: #37c995;
+    --red: #f05b66;
+    --mono: "JetBrains Mono", monospace;
+    --display: "Space Grotesk", sans-serif;
+    --body: "Inter", sans-serif;
+}
+
+/* LIGHT THEME */
+
+html[data-theme="light"] {
+    --bg: #f3f7fa;
+    --surface: #ffffff;
+    --surface-2: #edf3f6;
+    --surface-3: #e4edf2;
+    --border: #d6e1e8;
+    --border-soft: rgba(55,75,90,.13);
+    --text: #172b3a;
+    --muted: #526777;
+    --dim: #738694;
+    --teal: #087f70;
+    --teal-soft: rgba(8,127,112,.10);
+    --blue: #1879a8;
+    --amber: #9a6500;
+    --green: #16845e;
+    --red: #c73545;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(rgba(100,140,160,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100,140,160,.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 13px;
+}
+
+html[data-theme="light"] body {
+    background-image:
+        linear-gradient(rgba(70,110,130,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(70,110,130,.045) 1px, transparent 1px);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    max-width: 1600px;
+    margin: auto;
+    padding: 0 36px 40px;
+}
+
+/* HEADER */
+
+.topbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    gap: 24px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+}
+
+.brand-mark {
+    width: 37px;
+    height: 37px;
+    border: 1px solid rgba(34,211,176,.4);
+    background: var(--teal-soft);
+    color: var(--teal);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.brand-name {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.brand-subtitle {
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    margin-top: 3px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-btn {
+    padding: 10px 15px;
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    font-size: 12px;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.nav-btn:hover {
+    color: var(--text);
+    background: var(--surface-2);
+}
+
+.nav-btn.active {
+    color: var(--teal);
+    background: var(--teal-soft);
+    border-color: rgba(34,211,176,.2);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.connection-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 10px rgba(244,183,64,.5);
+}
+
+.connection.live .connection-dot {
+    background: var(--green);
+    box-shadow: 0 0 10px rgba(55,201,149,.7);
+}
+
+.connection.offline .connection-dot {
+    background: var(--red);
+    box-shadow: 0 0 10px rgba(240,91,102,.5);
+}
+
+.refresh-btn {
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--teal);
+    background: var(--surface);
+    font-size: 11px;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.refresh-btn:hover {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+}
+
+.refresh-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* PAGE */
+
+.page {
+    padding-top: 30px;
+    animation: fadeIn .25s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+    color: var(--teal);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+h1, h2, h3 {
+    font-family: var(--display);
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    font-size: 29px;
+    letter-spacing: -.8px;
+    font-weight: 600;
+}
+
+.page-description {
+    color: var(--muted);
+    margin-top: 7px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.timestamp {
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 10px;
+    text-align: right;
+    line-height: 1.8;
+}
+
+/* PANELS */
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: 17px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.panel-title {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.panel-subtitle {
+    color: var(--dim);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.panel-body {
+    padding: 18px 20px;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+
+.tag.safe {
+    color: var(--green);
+    background: rgba(55,201,149,.1);
+    border: 1px solid rgba(55,201,149,.2);
+}
+
+.tag.info {
+    color: var(--blue);
+    background: rgba(84,185,232,.1);
+    border: 1px solid rgba(84,185,232,.2);
+}
+
+.tag.unavailable {
+    color: var(--muted);
+    background: rgba(130,149,164,.1);
+    border: 1px solid var(--border);
+}
+
+/* KPI CARDS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 19px;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    right: -25px;
+    top: -35px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--teal-soft);
+    filter: blur(25px);
+    pointer-events: none;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-family: var(--display);
+    font-size: 31px;
+    font-weight: 600;
+    margin: 13px 0 5px;
+    letter-spacing: -1px;
+}
+
+.stat-note {
+    color: var(--dim);
+    font-size: 10px;
+}
+
+.stat-accent {
+    color: var(--teal);
+}
+
+/* DISTRICT SEARCH */
+
+.search-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.field-label {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.filter-select {
+    width: 100%;
+    padding: 12px 13px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    outline: none;
+    font-size: 11px;
+}
+
+.filter-select:focus {
+    border-color: var(--teal);
+}
+
+.filter-select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.search-btn {
+    padding: 12px 20px;
+    background: var(--teal);
+    color: #061410;
+    border: 1px solid var(--teal);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.search-btn:hover {
+    background: #42e5c4;
+}
+
+.search-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* DISTRICT RESULTS */
+
+.results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 28px 0 15px;
+}
+
+.results-heading h2 {
+    font-size: 18px;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.detail-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 15px;
+}
+
+.detail-stat-label {
+    color: var(--dim);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+}
+
+.detail-stat-value {
+    font-family: var(--display);
+    font-size: 23px;
+    margin-top: 9px;
+    color: var(--teal);
+}
+
+/* RESOURCE TABLES */
+
+.resource-panel {
+    margin-bottom: 16px;
+}
+
+.table-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 14px;
+}
+
+.filter-input {
+    width: 220px;
+    max-width: 100%;
+    padding: 9px 11px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    outline: none;
+    font-size: 10px;
+}
+
+.filter-input:focus {
+    border-color: var(--teal);
+}
+
+.filter-input::placeholder {
+    color: var(--dim);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    text-align: left;
+    padding: 13px 15px;
+    background: var(--surface-2);
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: var(--teal-soft);
+}
+
+.td-primary {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.mono {
+    font-family: var(--mono);
+    font-size: 10px;
+}
+
+.action-btn {
+    color: var(--teal);
+    background: transparent;
+    border: 1px solid rgba(34,211,176,.25);
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.action-btn:hover {
+    background: var(--teal-soft);
+}
+
+.empty-state {
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 11px;
+}
+
+.loading {
+    color: var(--muted);
+    text-align: center;
+    padding: 30px 15px;
+    font-size: 11px;
+}
+
+/* API STATES */
+
+.api-error {
+    display: none;
+    border: 1px solid rgba(240,91,102,.3);
+    background: rgba(240,91,102,.07);
+    color: #ff9da4;
+    padding: 13px 16px;
+    border-radius: 6px;
+    margin-top: 18px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+html[data-theme="light"] .api-error {
+    color: #a52c38;
+}
+
+.api-info {
+    display: none;
+    border: 1px solid rgba(84,185,232,.2);
+    background: rgba(84,185,232,.055);
+    color: var(--muted);
+    padding: 13px 16px;
+    border-radius: 6px;
+    margin-top: 15px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.initial-state {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 38px 20px;
+    text-align: center;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 0 0;
+    margin-top: 28px;
+    border-top: 1px solid var(--border);
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .3px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .app {
+        padding: 0 20px 30px;
+    }
+
+    .nav-btn {
+        padding: 9px 10px;
+    }
+
+    .results-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+
+@media(max-width:700px) {
+    .app {
+        padding: 0 13px 25px;
+    }
+
+    .topbar {
+        padding: 14px 0;
+        flex-wrap: wrap;
+    }
+
+    .brand {
+        min-width: 0;
+    }
+
+    .nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .nav-btn {
+        flex: 1;
+        white-space: nowrap;
+    }
+
+    .header-right {
+        gap: 9px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .header-right .refresh-btn {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .timestamp {
+        text-align: left;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-value {
+        font-size: 26px;
+    }
+
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .table-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filter-input {
+        width: 100%;
+    }
+
+    .footer {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+
+    <div class="brand">
+        <div class="brand-mark">R</div>
+        <div>
+            <div class="brand-name">RESQOS</div>
+            <div class="brand-subtitle">DISASTER RISK INTELLIGENCE</div>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a class="nav-btn" href="dashboard.html">Overview</a>
+        <a class="nav-btn" href="dashboard.html?view=districts">Districts</a>
+        <a class="nav-btn" href="dashboard.html?view=alerts">Alerts</a>
+        <a class="nav-btn active" href="resources.html">Resources</a>
+    </nav>
+
+    <div class="header-right">
+        <div class="connection" id="connection-status">
+            <span class="connection-dot"></span>
+            <span id="connection-text">CONNECTING</span>
+        </div>
+
+        <button class="refresh-btn" id="theme-toggle" type="button">
+            ☀ Light
+        </button>
+
+        <button class="refresh-btn" id="refresh-btn" type="button">
+            ↻ Refresh
+        </button>
+    </div>
+
+</header>
+
+<div class="api-error" id="api-error"></div>
+
+<main class="page">
+
+    <div class="page-heading">
+        <div>
+            <div class="eyebrow">UTTARAKHAND / EMERGENCY RESPONSE</div>
+            <h1>Response Resources</h1>
+            <p class="page-description">
+                Explore available police records, hospital records and emergency
+                facilities across Uttarakhand by district.
+            </p>
+        </div>
+
+        <div class="timestamp">
+            <div>RESOURCE DATABASE</div>
+            <div id="last-updated">Waiting for backend...</div>
+            <div id="district-count-note"></div>
+        </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-label">Police records</div>
+            <div class="stat-value stat-accent" id="police-count">—</div>
+            <div class="stat-note">Records in the database</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Hospital records</div>
+            <div class="stat-value" id="hospital-count">—</div>
+            <div class="stat-note">Records in the database</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Emergency facilities</div>
+            <div class="stat-value" id="facility-count">—</div>
+            <div class="stat-note">Townhall records</div>
+        </div>
+
+    </section>
+
+    <!-- DISTRICT SEARCH -->
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <div class="panel-title">District Resource Explorer</div>
+                <div class="panel-subtitle">
+                    Search resource records using district-level spatial assignments
+                </div>
+            </div>
+            <span class="tag info">13 DISTRICTS</span>
+        </div>
+
+        <div class="panel-body">
+            <div class="search-grid">
+                <div>
+                    <label class="field-label" for="district-select">
+                        Select district
+                    </label>
+
+                    <select class="filter-select" id="district-select">
+                        <option value="">Loading districts...</option>
+                    </select>
+                </div>
+
+                <button class="search-btn" id="search-btn" type="button">
+                    Search Resources →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="api-info" id="api-info"></div>
+
+    <!-- RESULTS -->
+
+    <section id="results-section" style="display:none;">
+
+        <div class="results-heading">
+            <div>
+                <div class="eyebrow">DISTRICT RESOURCE DIRECTORY</div>
+                <h2 id="selected-district">District resources</h2>
+            </div>
+            <span class="tag safe" id="result-status">DATA LOADED</span>
+        </div>
+
+        <section class="results-grid">
+
+            <div class="detail-stat">
+                <div class="detail-stat-label">Police records</div>
+                <div class="detail-stat-value" id="district-police">0</div>
+            </div>
+
+            <div class="detail-stat">
+                <div class="detail-stat-label">Hospital records</div>
+                <div class="detail-stat-value" id="district-hospitals">0</div>
+            </div>
+
+            <div class="detail-stat">
+                <div class="detail-stat-label">Emergency facilities</div>
+                <div class="detail-stat-value" id="district-facilities">0</div>
+            </div>
+
+        </section>
+
+        <!-- POLICE -->
+
+        <section class="panel resource-panel">
+            <div class="panel-header">
+                <div>
+                    <div class="panel-title">Police Directory</div>
+                    <div class="panel-subtitle">Available police records in the selected district</div>
+                </div>
+                <span class="tag info" id="police-badge">0 RECORDS</span>
+            </div>
+
+            <div class="panel-body">
+                <div class="table-toolbar">
+                    <span class="panel-subtitle">Police resource information</span>
+                    <input class="filter-input" id="police-filter"
+                           placeholder="Filter police records...">
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Operator</th>
+                                <th>City</th>
+                                <th>Location</th>
+                            </tr>
+                        </thead>
+                        <tbody id="police-body">
+                            <tr><td colspan="5" class="loading">Select a district to load records.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOSPITALS -->
+
+        <section class="panel resource-panel">
+            <div class="panel-header">
+                <div>
+                    <div class="panel-title">Hospital Directory</div>
+                    <div class="panel-subtitle">Hospital records available in the selected district</div>
+                </div>
+                <span class="tag info" id="hospital-badge">0 RECORDS</span>
+            </div>
+
+            <div class="panel-body">
+                <div class="table-toolbar">
+                    <span class="panel-subtitle">Hospital resource information</span>
+                    <input class="filter-input" id="hospital-filter"
+                           placeholder="Filter hospital records...">
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Healthcare</th>
+                                <th>Speciality</th>
+                                <th>Phone</th>
+                                <th>City</th>
+                                <th>Location</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hospital-body">
+                            <tr><td colspan="6" class="loading">Select a district to load records.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- EMERGENCY FACILITIES -->
+
+        <section class="panel resource-panel">
+            <div class="panel-header">
+                <div>
+                    <div class="panel-title">Emergency Facilities</div>
+                    <div class="panel-subtitle">Townhall records available in the selected district</div>
+                </div>
+                <span class="tag info" id="facility-badge">0 RECORDS</span>
+            </div>
+
+            <div class="panel-body">
+                <div class="table-toolbar">
+                    <span class="panel-subtitle">Emergency facility information</span>
+                    <input class="filter-input" id="facility-filter"
+                           placeholder="Filter facility records...">
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>City</th>
+                                <th>Location</th>
+                            </tr>
+                        </thead>
+                        <tbody id="facility-body">
+                            <tr><td colspan="4" class="loading">Select a district to load records.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div class="api-info" style="display:block;">
+            District results are based on available database records and spatial
+            district assignments. Record counts should not be interpreted as
+            independently verified facility inventories.
+        </div>
+
+    </section>
+
+    <div class="initial-state" id="initial-state">
+        <div style="font-size:23px;margin-bottom:12px;">⌖</div>
+        <strong>Select a district to explore emergency resources.</strong>
+        <p style="margin-top:7px;">
+            Resource records will appear here after you search.
+        </p>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <span>RESQOS · AI-POWERED DISASTER RISK ASSESSMENT</span>
+    <span>UTTARAKHAND RESOURCE DIRECTORY</span>
+    <span id="footer-status">API: WAITING</span>
+</footer>
+
+</div>
+
+<script>
+/* =========================================================
+   CONFIGURATION
+========================================================= */
+
+const API_URL = "http://127.0.0.1:8000";
+
+let currentResources = null;
+
+const $ = id => document.getElementById(id);
+
+/* =========================================================
+   LIGHT / DARK THEME
+========================================================= */
+
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+
+    const isLight = theme === "light";
+    const button = $("theme-toggle");
+
+    button.textContent = isLight ? "☾ Dark" : "☀ Light";
+
+    button.setAttribute(
+        "aria-label",
+        isLight ? "Switch to dark mode" : "Switch to light mode"
+    );
+
+    localStorage.setItem("resqos-theme", theme);
+}
+
+function initializeTheme() {
+    const savedTheme = localStorage.getItem("resqos-theme");
+
+    applyTheme(savedTheme === "light" ? "light" : "dark");
+}
+
+$("theme-toggle").addEventListener("click", () => {
+    const currentTheme =
+        document.documentElement.dataset.theme || "dark";
+
+    applyTheme(currentTheme === "dark" ? "light" : "dark");
+});
+
+initializeTheme();
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function setConnection(status, message) {
+    const element = $("connection-status");
+
+    element.classList.remove("live", "offline");
+
+    if (status === "live") {
+        element.classList.add("live");
+    } else if (status === "offline") {
+        element.classList.add("offline");
+    }
+
+    $("connection-text").textContent = message;
+    $("footer-status").textContent = `API: ${message}`;
+}
+
+function showError(message) {
+    const element = $("api-error");
+    element.textContent = message;
+    element.style.display = "block";
+}
+
+function hideError() {
+    $("api-error").textContent = "";
+    $("api-error").style.display = "none";
+}
+
+function showInfo(message) {
+    const element = $("api-info");
+    element.textContent = message;
+    element.style.display = "block";
+}
+
+function hideInfo() {
+    const element = $("api-info");
+    element.textContent = "";
+    element.style.display = "none";
+}
+
+function mapLink(item) {
+    const latitude = Number(item.latitude);
+    const longitude = Number(item.longitude);
+
+    if (
+        !Number.isFinite(latitude) ||
+        !Number.isFinite(longitude) ||
+        Math.abs(latitude) > 90 ||
+        Math.abs(longitude) > 180
+    ) {
+        return `<span class="tag unavailable">NOT AVAILABLE</span>`;
+    }
+
+    const url = `https://www.google.com/maps?q=${latitude},${longitude}`;
+
+    return `
+        <a class="action-btn"
+           href="${url}"
+           target="_blank"
+           rel="noopener noreferrer">
+           View Map ↗
+        </a>
+    `;
+}
+
+function phoneDisplay(phone) {
+    if (!phone) return "—";
+
+    const value = String(phone).trim();
+
+    if (/^[+0-9()\s.-]+$/.test(value)) {
+        return `<a href="tel:${escapeHTML(value)}"
+                  style="color:var(--teal);text-decoration:none;">
+                  ${escapeHTML(value)}
+                </a>`;
+    }
+
+    return escapeHTML(value);
+}
+
+function emptyRow(columns, message) {
+    return `
+        <tr>
+            <td colspan="${columns}" class="empty-state">
+                ${escapeHTML(message)}
+            </td>
+        </tr>
+    `;
+}
+
+/* =========================================================
+   LOAD SUMMARY
+========================================================= */
+
+async function loadSummary() {
+    const response = await fetch(`${API_URL}/api/resources/summary`, {
+        cache: "no-store"
+    });
+
+    if (!response.ok) {
+        throw new Error(`Summary API returned HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (!data.success || !data.summary) {
+        throw new Error("Invalid resource summary response.");
+    }
+
+    $("police-count").textContent = data.summary.police ?? "—";
+    $("hospital-count").textContent = data.summary.hospitals ?? "—";
+    $("facility-count").textContent =
+        data.summary.emergency_facilities ?? "—";
+
+    $("last-updated").textContent = new Date().toLocaleString();
+
+    return data.summary;
+}
+
+/* =========================================================
+   LOAD DISTRICTS
+========================================================= */
+
+async function loadDistricts() {
+    const response = await fetch(`${API_URL}/api/resources/districts`, {
+        cache: "no-store"
+    });
+
+    if (!response.ok) {
+        throw new Error(`District API returned HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (!data.success || !Array.isArray(data.districts)) {
+        throw new Error("Invalid district response.");
+    }
+
+    const select = $("district-select");
+    const previouslySelected = select.value;
+
+    select.innerHTML = `<option value="">Select a district</option>`;
+
+    data.districts.forEach(district => {
+        const option = document.createElement("option");
+        option.value = district;
+        option.textContent = district;
+        select.appendChild(option);
+    });
+
+    if (data.districts.includes(previouslySelected)) {
+        select.value = previouslySelected;
+    }
+
+    $("district-count-note").textContent =
+        `${data.districts.length} DISTRICTS AVAILABLE`;
+}
+
+/* =========================================================
+   RENDER POLICE
+========================================================= */
+
+function renderPolice(records) {
+    $("police-badge").textContent = `${records.length} RECORDS`;
+
+    if (!records.length) {
+        $("police-body").innerHTML =
+            emptyRow(5, "No police records available for this district.");
+        return;
+    }
+
+    $("police-body").innerHTML = records.map(item => `
+        <tr>
+            <td class="td-primary">${escapeHTML(item.name)}</td>
+            <td>${escapeHTML(item.type || "—")}</td>
+            <td>${escapeHTML(item.operator || "—")}</td>
+            <td>${escapeHTML(item.city || "—")}</td>
+            <td>${mapLink(item)}</td>
+        </tr>
+    `).join("");
+}
+
+/* =========================================================
+   RENDER HOSPITALS
+========================================================= */
+
+function renderHospitals(records) {
+    $("hospital-badge").textContent = `${records.length} RECORDS`;
+
+    if (!records.length) {
+        $("hospital-body").innerHTML =
+            emptyRow(6, "No hospital records available for this district.");
+        return;
+    }
+
+    $("hospital-body").innerHTML = records.map(item => `
+        <tr>
+            <td class="td-primary">${escapeHTML(item.name)}</td>
+            <td>${escapeHTML(item.healthcare || "—")}</td>
+            <td>${escapeHTML(item.speciality || "—")}</td>
+            <td>${phoneDisplay(item.phone)}</td>
+            <td>${escapeHTML(item.city || "—")}</td>
+            <td>${mapLink(item)}</td>
+        </tr>
+    `).join("");
+}
+
+/* =========================================================
+   RENDER EMERGENCY FACILITIES
+========================================================= */
+
+function renderFacilities(records) {
+    $("facility-badge").textContent = `${records.length} RECORDS`;
+
+    if (!records.length) {
+        $("facility-body").innerHTML =
+            emptyRow(4, "No emergency facility records available for this district.");
+        return;
+    }
+
+    $("facility-body").innerHTML = records.map(item => `
+        <tr>
+            <td class="td-primary">${escapeHTML(item.name)}</td>
+            <td>${escapeHTML(item.type || "—")}</td>
+            <td>${escapeHTML(item.city || "—")}</td>
+            <td>${mapLink(item)}</td>
+        </tr>
+    `).join("");
+}
+
+/* =========================================================
+   SEARCH DISTRICT RESOURCES
+========================================================= */
+
+async function searchResources() {
+    const district = $("district-select").value;
+
+    if (!district) {
+        showError("Please select a district before searching.");
+        return;
+    }
+
+    hideError();
+    hideInfo();
+
+    const button = $("search-btn");
+    button.disabled = true;
+    button.textContent = "Loading resources...";
+
+    $("initial-state").style.display = "none";
+    $("results-section").style.display = "none";
+
+    $("police-body").innerHTML =
+        `<tr><td colspan="5" class="loading">Loading police records...</td></tr>`;
+
+    $("hospital-body").innerHTML =
+        `<tr><td colspan="6" class="loading">Loading hospital records...</td></tr>`;
+
+    $("facility-body").innerHTML =
+        `<tr><td colspan="4" class="loading">Loading emergency facilities...</td></tr>`;
+
+    try {
+        const response = await fetch(
+            `${API_URL}/api/resources/district/${encodeURIComponent(district)}`,
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error(`District resource API returned HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        if (!data.success || !data.resources) {
+            throw new Error("Invalid district resource response.");
+        }
+
+        const resources = data.resources;
+
+        currentResources = resources;
+
+        const police = resources.police || [];
+        const hospitals = resources.hospitals || [];
+        const facilities = resources.emergency_facilities || [];
+
+        $("selected-district").textContent =
+            resources.district || district;
+
+        $("district-police").textContent = police.length;
+        $("district-hospitals").textContent = hospitals.length;
+        $("district-facilities").textContent = facilities.length;
+
+        renderPolice(police);
+        renderHospitals(hospitals);
+        renderFacilities(facilities);
+
+        $("results-section").style.display = "block";
+
+        const total = police.length + hospitals.length + facilities.length;
+
+        $("result-status").textContent = `${total} RECORDS LOADED`;
+
+        showInfo(
+            `Showing ${total} available resource records for ${resources.district || district}.`
+        );
+
+        setConnection("live", "LIVE");
+
+    } catch (error) {
+        console.error("Resource search error:", error);
+
+        showError(
+            `Unable to load district resources. ${error.message}`
+        );
+
+        setConnection("offline", "OFFLINE");
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Search Resources →";
+    }
+}
+
+/* =========================================================
+   TABLE FILTERS
+========================================================= */
+
+function setupFilter(inputId, bodyId) {
+    $(inputId).addEventListener("input", event => {
+        const query = event.target.value.toLowerCase().trim();
+
+        const rows = $(bodyId).querySelectorAll("tr");
+
+        rows.forEach(row => {
+            row.style.display =
+                row.textContent.toLowerCase().includes(query) ? "" : "none";
+        });
+    });
+}
+
+/* =========================================================
+   REFRESH
+========================================================= */
+
+async function refreshPage() {
+    const button = $("refresh-btn");
+
+    button.disabled = true;
+    button.textContent = "↻ Loading...";
+
+    hideError();
+
+    try {
+        await Promise.all([
+            loadSummary(),
+            loadDistricts()
+        ]);
+
+        setConnection("live", "LIVE");
+
+        // Refresh the currently selected district if one exists.
+        if ($("district-select").value) {
+            await searchResources();
+        }
+
+    } catch (error) {
+        console.error("Refresh error:", error);
+
+        showError(
+            `Backend connection failed. ${error.message}. Check the FastAPI server at ${API_URL}.`
+        );
+
+        setConnection("offline", "OFFLINE");
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "↻ Refresh";
+    }
+}
+
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+
+$("search-btn").addEventListener("click", searchResources);
+
+$("refresh-btn").addEventListener("click", refreshPage);
+
+$("district-select").addEventListener("change", () => {
+    hideError();
+});
+
+setupFilter("police-filter", "police-body");
+setupFilter("hospital-filter", "hospital-body");
+setupFilter("facility-filter", "facility-body");
+
+async function initializePage() {
+    try {
+        await Promise.all([
+            loadSummary(),
+            loadDistricts()
+        ]);
+
+        setConnection("live", "LIVE");
+
+    } catch (error) {
+        console.error("Initialization error:", error);
+
+        showError(
+            `Unable to connect to the RESQOS backend. ${error.message}.`
+        );
+
+        setConnection("offline", "OFFLINE");
+    }
+}
+
+initializePage();
+</script>
+
+</body>
+</html>
